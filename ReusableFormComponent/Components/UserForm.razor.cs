@@ -1,45 +1,26 @@
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Forms;
 using ReusableFormComponent.Models;
-using System.ComponentModel.DataAnnotations;
 
 namespace ReusableFormComponent.Components;
 
-public partial class UserForm : IDisposable
+public partial class UserForm
 {
-    public string CancelButtonText { get; private set; } = "Cancel";
-
-    private EditContext? _editContext;
-    private bool _isSubmitDisabled => 
-        !_editContext?.IsModified() ?? true || !_editContext.Validate();
-
     [Parameter] public string SubmitButtonText { get; set; } = "Submit";
+    [Parameter] public string CancelButtonText { get; set; } = "Cancel";
     [Parameter] public User UserModel { get; set; } = new User();
     [Parameter] public EventCallback<User> OnSave { get; set; }
     [Parameter] public EventCallback OnClear { get; set; }
 
-    protected override void OnParametersSet()
-    {
-        if (_editContext != null)
-        {
-            _editContext.OnFieldChanged -= HandleFieldChanged;
-        }
-
-        _editContext = new EditContext(UserModel);
-        _editContext.OnFieldChanged += HandleFieldChanged;
-    }
-
-    private async Task Submit()
+    private async Task HandleValidSubmit()
     {
         if (OnSave.HasDelegate)
         {
             await OnSave.InvokeAsync(UserModel);
         }
-
-        await Clear();
+        await ClearForm();
     }
 
-    private async Task Clear()
+    private async Task ClearForm()
     {
         if (OnClear.HasDelegate)
         {
@@ -47,34 +28,7 @@ public partial class UserForm : IDisposable
         }
         else
         {
-            UserModel.Name = string.Empty;
-            UserModel.Address = string.Empty;
-            UserModel.Age = 0;
-            UserModel.Email = string.Empty;
-        }
-        _editContext = new EditContext(UserModel);
-    }
-
-    private bool IsFormInvalid()
-    {
-        if (_editContext == null || !_editContext.IsModified())
-        {
-            return true;
-        }
-        return _editContext.GetValidationMessages().Any();
-    }
-
-    private void HandleFieldChanged(object? sender, FieldChangedEventArgs e)
-    {
-        StateHasChanged();
-    }
-
-    public void Dispose()
-    {
-        if (_editContext != null)
-        {
-            _editContext.OnFieldChanged -= HandleFieldChanged;
+            UserModel = new User();
         }
     }
 }
-

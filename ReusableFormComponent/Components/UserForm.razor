@@ -1,6 +1,6 @@
 ﻿@page "/userform"
 
-<EditForm OnValidSubmit="Submit" EditContext="@_editContext">
+<EditForm Model="UserModel" OnValidSubmit="HandleValidSubmit" @ref="myForm">
     <DataAnnotationsValidator />
     
     <div class="mb-3">
@@ -29,11 +29,28 @@
 
     <button type="submit"
             class="btn btn-primary"
-            disabled="@IsFormInvalid()">
+            disabled="@IsButtonDisabled()">
         @SubmitButtonText
     </button>
-    <button type="button" class="btn btn-secondary" @onclick="Clear">@CancelButtonText</button>
-    
-    <ValidationSummary />
+
+    <button type="button" class="btn btn-secondary" @onclick="ClearForm">
+        @CancelButtonText
+    </button>
 </EditForm>
 
+@code {
+    private EditForm? myForm; 
+
+    private bool IsButtonDisabled()
+    {
+        var context = myForm?.EditContext;
+
+        if (context == null)
+            return true;
+
+        if (!context.IsModified())
+            return true;
+
+        return !context.Validate();
+    }
+}

@@ -1,10 +1,14 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using ReusableFormComponent.Models;
 
 namespace ReusableFormComponent.Components;
 
 public partial class UserForm
 {
+    private EditForm? myForm;
+
+
     [Parameter] public string SubmitButtonText { get; set; } = "Submit";
     [Parameter] public string CancelButtonText { get; set; } = "Cancel";
     [Parameter] public User UserModel { get; set; } = new User();
@@ -30,5 +34,18 @@ public partial class UserForm
         {
             UserModel = new User();
         }
+    }
+
+    private bool IsButtonDisabled()
+    {
+        var context = myForm?.EditContext;
+
+        if (context == null)
+            return true;
+
+        if (!context.IsModified())
+            return true;
+
+        return !context.Validate();
     }
 }

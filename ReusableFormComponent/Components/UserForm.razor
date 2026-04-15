@@ -37,20 +37,3 @@
         @CancelButtonText
     </button>
 </EditForm>
-
-@code {
-    private EditForm? myForm; 
-
-    private bool IsButtonDisabled()
-    {
-        var context = myForm?.EditContext;
-
-        if (context == null)
-            return true;
-
-        if (!context.IsModified())
-            return true;
-
-        return !context.Validate();
-    }
-}

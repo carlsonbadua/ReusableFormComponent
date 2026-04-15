@@ -1,0 +1,38 @@
+﻿@page "/"
+@using ReusableFormComponent.Components
+@using ReusableFormComponent.Models;
+
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+<p>Below is the UserForm for Exercise #2 on the assessment</p>
+<hr />
+
+@if (submittedUser != null)
+{
+    <div class="alert alert-success">
+        Successfully Received: @submittedUser.Name
+    </div>
+}
+
+@* Point 3: Pass the method name, not the execution Submit() *@
+<UserForm UserModel="parentUser" OnSave="HandleParentSave" />
+
+
+@code {
+    private User parentUser = new User();
+    private User? submittedUser;
+
+    private void HandleParentSave(User user)
+    {
+        submittedUser = new User
+        {
+            Name = user.Name,
+            Address = user.Address,
+            Age = user.Age,
+            Email = user.Email
+        };
+
+    }
+}

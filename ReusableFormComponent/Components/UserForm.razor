@@ -1,0 +1,39 @@
+﻿@page "/userform"
+
+<EditForm OnValidSubmit="Submit" EditContext="@_editContext">
+    <DataAnnotationsValidator />
+    
+    <div class="mb-3">
+        <label>Name:</label>
+        <InputText @bind-Value="UserModel.Name" class="form-control" />
+        <ValidationMessage For="@(() => UserModel.Name)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Address:</label>
+        <InputTextArea @bind-Value="UserModel.Address" class="form-control" />
+        <ValidationMessage For="@(() => UserModel.Address)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Age:</label>
+        <InputNumber @bind-Value="UserModel.Age" class="form-control" />
+        <ValidationMessage For="@(() => UserModel.Age)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email Address:</label>
+        <InputText @bind-Value="UserModel.Email" class="form-control" />
+        <ValidationMessage For="@(() => UserModel.Email)" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary"
+            disabled="@IsFormInvalid()">
+        @SubmitButtonText
+    </button>
+    <button type="button" class="btn btn-secondary" @onclick="Clear">@CancelButtonText</button>
+    
+    <ValidationSummary />
+</EditForm>
+
